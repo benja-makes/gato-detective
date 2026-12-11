@@ -1,0 +1,3 @@
+# Este es el juego de un niño. No queremos que aparezca en buscadores.
+User-agent: *
+Disallow: /

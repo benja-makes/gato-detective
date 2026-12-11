@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Press Start 2P";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/press-start-2p.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+@theme {
+  --color-ink: #0a0a18;
+  --color-sky: #5c94fc;
+  --color-coin: #f8d800;
+  --color-mario: #e52521;
+  --color-cream: #fcfcfc;
+  --color-panel: #14142b;
+  --color-muted: #b7c0e0;
+  --color-shadow: #000000;
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
+  --text-pixel: 0.68rem;
+  --text-pixel--line-height: 1.65;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-pixel);
+  }
+}
+
+.pixel-panel {
+  background: var(--color-panel);
+  color: var(--color-cream);
+  border: 4px solid var(--color-cream);
+  box-shadow: 6px 6px 0 var(--color-shadow);
+}
+
+.pixel-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.75rem 0.85rem;
+  border: 4px solid var(--color-shadow);
+  box-shadow: 4px 4px 0 var(--color-shadow);
+  font-family: var(--font-pixel);
+  font-size: var(--text-pixel);
+  line-height: 1.35;
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--color-shadow);
+}
+
+.pixel-btn-primary {
+  background: var(--color-mario);
+  color: var(--color-cream);
+}
+
+.coin-pip {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background: var(--color-coin);
+  border: 2px solid var(--color-shadow);
+  border-radius: 999px;
+}
+
+.is-low {
+  color: var(--color-mario);
+}
+
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-ink);
+  user-select: none;
+}
+
+.stage {
+  flex: 1;
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.frame {
+  width: min(100%, calc((100dvh - 8.5rem) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  position: relative;
+  background: var(--color-sky);
+  touch-action: none;
+}
+
+.frame canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.hud {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.45rem 0.55rem 0.4rem;
+  pointer-events: none;
+  text-shadow: 2px 2px 0 var(--color-shadow);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  overflow: auto;
+  background: color-mix(in srgb, var(--color-ink) 62%, transparent);
+}
+
+.story-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 34vh;
+  margin-inline: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+  background: var(--color-panel);
+  border: 4px solid var(--color-shadow);
+}
+
+.touchbar {
+  display: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  padding: 0.45rem;
+}
+
+.touchbar button {
+  min-height: 52px;
+}
+
+@media (max-width: 900px) {
+  .touchbar.is-live {
+    display: grid;
+  }
+
+  .frame {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-btn:active {
+    transform: none;
+  }
+}

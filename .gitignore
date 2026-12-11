@@ -1,0 +1,22 @@
+# Dependencias
+node_modules/
+
+# Salida del build
+dist/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Variables de entorno y secretos (nunca deben subirse)
+.env
+.env.*
+*.pem
+*.key
+
+# Logs y temporales
+*.log
+npm-debug.log*
